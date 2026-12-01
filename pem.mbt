@@ -7,6 +7,7 @@
 
 ///|
 /// Error types for PEM operations
+#derive(Eq, ToJson)
 pub(all) enum PemError {
   /// Invalid PEM format - missing begin/end markers
   InvalidFormat(String)
@@ -18,10 +19,11 @@ pub(all) enum PemError {
   EmptyData
   /// Invalid character in label
   InvalidLabel(String)
-} derive(Eq, ToJson)
+}
 
 ///|
 /// A PEM block represents a single PEM-encoded data block
+#derive(Eq)
 pub(all) struct PemBlock {
   /// The label indicating the type of data (e.g., "CERTIFICATE", "PRIVATE KEY")
   label : String
@@ -29,7 +31,7 @@ pub(all) struct PemBlock {
   data : Bytes
   /// Optional headers as key-value pairs
   headers : Map[String, String]
-} derive(Eq)
+}
 
 ///|
 pub impl Show for PemError with fn output(self, logger) {
