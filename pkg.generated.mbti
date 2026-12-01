@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "hackwaly/pem"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
 pub fn decode(String) -> Result[PemBlock, PemError]
 
@@ -15,11 +19,12 @@ pub fn string_starts_with(String, String) -> Bool
 // Errors
 
 // Types and methods
+#derive(Eq)
 pub(all) struct PemBlock {
   label : String
   data : Bytes
   headers : Map[String, String]
-} derive(Eq)
+}
 pub fn PemBlock::equal(Self, Self) -> Bool
 pub fn PemBlock::new(label~ : String, data~ : Bytes, headers? : Map[String, String]) -> Self
 pub fn PemBlock::not_equal(Self, Self) -> Bool
@@ -27,17 +32,18 @@ pub fn PemBlock::output(Self, &Logger) -> Unit
 pub fn PemBlock::to_string(Self) -> String
 pub impl Show for PemBlock
 
+#derive(Eq, @json.ToJson)
 pub(all) enum PemError {
   InvalidFormat(String)
   InvalidBase64(String)
   MismatchedLabels(String, String)
   EmptyData
   InvalidLabel(String)
-} derive(Eq, ToJson)
+}
 pub fn PemError::equal(Self, Self) -> Bool
 pub fn PemError::not_equal(Self, Self) -> Bool
 pub fn PemError::output(Self, &Logger) -> Unit
-pub fn PemError::to_json(Self) -> Json
+pub fn PemError::to_json(Self) -> @json.Json
 pub fn PemError::to_string(Self) -> String
 pub impl Show for PemError
 
